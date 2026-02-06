@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "HTML Snapshot uploader",
+  "version": "1.0.0",
+  "description": "Uploads the current tab HTML every 5 minutes when enabled by the user.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "alarms",
+    "storage",
+    "https://microservice.hu/*"
+  ],
+  "browser_action": {
+    "default_title": "Toggle HTML uploads"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+        "matches": ["https://vadaszapro.net/*"],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+    }
+  ]
+}
