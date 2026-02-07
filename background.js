@@ -3,10 +3,28 @@ const STATE_KEY = "enabled";
 const PERIOD = 5;
 console.log("background loaded");
 
-browser.runtime.onStartup.addListener(() => {
-  browser.tabs.create({ url: "https://vadaszapro.net/hirdetesek/7/t%C3%A1vcs%C3%B6vek/1" });
-});
 
+async function openOrActivate(url) {
+  const tabs = await browser.tabs.query({ active: true, currentWindow: true });
+
+  if (tabs.length) {
+    const t = tabs[0];
+    await browser.tabs.update(t.id, { url, active: true });
+    await browser.windows.update(t.windowId, { focused: true });
+    return t;
+  }
+
+  const t = await browser.tabs.create({ url, active: true });
+  await browser.windows.update(t.windowId, { focused: true });
+  return t;
+}
+
+openOrActivate("https://vadaszapro.net/hirdetesek/7/t%C3%A1vcs%C3%B6vek/1")
+/*
+browser.runtime.onInstalled.addListener(() => {
+  browser.tabs.create({ url: "https://vadaszapro.net/hirdetesek/7/t%C3%A1vcs%C3%B6vek/1", active: true });
+});
+*/
 async function isEnabled() {
   const data = await browser.storage.local.get(STATE_KEY);
   return true;
