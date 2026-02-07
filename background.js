@@ -1,7 +1,11 @@
 const ALARM_NAME = "upload_html_every_5_min";
 const STATE_KEY = "enabled";
-const PERIOD = 2;
+const PERIOD = 5;
 console.log("background loaded");
+
+browser.runtime.onStartup.addListener(() => {
+  browser.tabs.create({ url: "https://vadaszapro.net/hirdetesek/7/t%C3%A1vcs%C3%B6vek/1" });
+});
 
 async function isEnabled() {
   const data = await browser.storage.local.get(STATE_KEY);
